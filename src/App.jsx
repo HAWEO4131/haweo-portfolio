@@ -24,6 +24,7 @@ const navItems = [
   { label: '能力', href: '#specialties' },
   { label: '案例', href: '#case-studies' },
   { label: '作品', href: '#works' },
+  { label: '报价', href: '#pricing' },
   { label: '联系', href: '#contact' },
 ];
 
@@ -44,6 +45,7 @@ const projectFilters = [
 
 const videoPath = (name) => `${import.meta.env.BASE_URL}assets/videos/optimized/${name}`;
 const posterPath = (name) => `${import.meta.env.BASE_URL}assets/posters/${name.replace(/\.mp4$/, '.webp')}`;
+const pricingPath = `${import.meta.env.BASE_URL}pricing/`;
 
 const serviceTypes = [
   '产品发布三维动画',
@@ -51,6 +53,27 @@ const serviceTypes = [
   '展厅大屏循环视觉',
   '裸眼 3D / 异形屏适配',
   'AIGC 概念短片与提案预演',
+];
+
+const pricingServices = [
+  {
+    title: '三维产品动画',
+    price: '¥300-3000 / 秒',
+    scope: '产品外观展示、科技硬件、工业结构、汽车与发布会视觉。',
+    note: '适合需要把产品卖点讲清楚，并转化为官网、发布、电商或招商素材的项目。',
+  },
+  {
+    title: '展厅 / 舞美 / 大屏视觉',
+    price: '¥1000-5000 / 秒',
+    scope: '展厅循环片、超宽屏、裸眼 3D、异形屏和活动主视觉。',
+    note: '适合需要考虑屏幕比例、现场播放、空间沉浸感和高规格交付的项目。',
+  },
+  {
+    title: 'AIGC 动画与概念预演',
+    price: '¥3000+ / 分钟',
+    scope: '概念短片、广告分镜、汽车氛围镜头、提案阶段视觉验证。',
+    note: '不满半分钟按半分钟计算，超过半分钟不满一分钟按一分钟计算。',
+  },
 ];
 
 const projectStages = [
@@ -718,6 +741,44 @@ function App() {
                     </div>
                   </BorderGlow>
                 ))}
+              </div>
+            </div>
+          </section>
+
+          <section id="pricing" className="section pricing-section">
+            <p className="section-kicker" aria-hidden="true">PRICING</p>
+            <div className="section-inner">
+              <div className="section-title-row">
+                <div>
+                  <p className="eyebrow">SERVICE & BUDGET</p>
+                  <h2>先看服务范围，再进入完整预算参考。</h2>
+                </div>
+                <p>
+                  这里保留轻量价格入口，方便快速判断项目量级；完整页面包含分类报价、预算估算器、案例参考、交付流程和费用说明。
+                </p>
+              </div>
+
+              <div className="pricing-preview-grid">
+                {pricingServices.map((item) => (
+                  <BorderGlow className="pricing-preview-card" fillOpacity={0.18} glowRadius={36} key={item.title}>
+                    <span>{item.title}</span>
+                    <strong>{item.price}</strong>
+                    <p>{item.scope}</p>
+                    <small>{item.note}</small>
+                  </BorderGlow>
+                ))}
+              </div>
+
+              <div className="pricing-cta">
+                <div>
+                  <span>完整报价页</span>
+                  <strong>查看交互预算参考与费用边界</strong>
+                  <p>项目可由成都蜃龙文化传播有限公司作为合同及开票主体承接，具体税费以正式合同和开票类型确认为准。</p>
+                </div>
+                <a className="button button-primary" href={pricingPath}>
+                  获取预算区间
+                  <ArrowRight size={18} />
+                </a>
               </div>
             </div>
           </section>

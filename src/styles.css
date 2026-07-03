@@ -555,6 +555,7 @@ button {
 
 .specialties-section,
 .case-section,
+.pricing-section,
 .process-section {
   background: rgba(8, 9, 8, 0.62);
 }
@@ -801,10 +802,86 @@ button {
 
 .project-info p,
 .contact-section p,
+.pricing-preview-card p,
 .process-card p {
   margin: 0;
   color: var(--muted);
   line-height: 1.75;
+}
+
+.pricing-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.pricing-preview-card {
+  min-height: 270px;
+  padding: 28px;
+}
+
+.pricing-preview-card > span {
+  display: block;
+  color: var(--amber);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.pricing-preview-card strong {
+  display: block;
+  margin: 28px 0 18px;
+  color: var(--text);
+  font-size: clamp(28px, 2.8vw, 44px);
+  line-height: 1;
+}
+
+.pricing-preview-card small {
+  display: block;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--soft);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.pricing-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  margin-top: 18px;
+  padding: 24px 26px;
+  border: 1px solid rgba(114, 255, 130, 0.22);
+  background:
+    linear-gradient(135deg, rgba(114, 255, 130, 0.12), transparent 42%),
+    rgba(255, 255, 255, 0.04);
+}
+
+.pricing-cta span {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--amber);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.pricing-cta strong {
+  display: block;
+  color: var(--text);
+  font-size: clamp(22px, 2.4vw, 34px);
+  line-height: 1.18;
+}
+
+.pricing-cta p {
+  max-width: 620px;
+  margin: 12px 0 0;
+  color: var(--muted);
+  line-height: 1.7;
 }
 
 .process-grid {
@@ -910,6 +987,7 @@ button {
   .metric-grid,
   .case-grid,
   .project-grid,
+  .pricing-preview-grid,
   .process-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -970,7 +1048,7 @@ button {
   .mobile-nav {
     display: grid;
     grid-column: 1 / -1;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 6px;
     max-height: 0;
     overflow: hidden;
@@ -983,7 +1061,7 @@ button {
   }
 
   .site-header.is-menu-open .mobile-nav {
-    max-height: 76px;
+    max-height: 136px;
     opacity: 1;
     transform: translateY(0);
   }
@@ -1133,6 +1211,7 @@ button {
   .specialty-grid,
   .case-grid,
   .project-grid,
+  .pricing-preview-grid,
   .process-grid {
     grid-template-columns: 1fr;
   }
@@ -1153,6 +1232,7 @@ button {
   .specialty-card,
   .case-content,
   .project-info,
+  .pricing-preview-card,
   .process-card {
     padding: 20px;
   }
@@ -1188,6 +1268,20 @@ button {
 
   .project-info {
     min-height: auto;
+  }
+
+  .pricing-preview-card {
+    min-height: auto;
+  }
+
+  .pricing-preview-card strong {
+    margin: 22px 0 14px;
+  }
+
+  .pricing-cta {
+    display: grid;
+    gap: 18px;
+    padding: 20px;
   }
 
   .case-media {
