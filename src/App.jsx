@@ -70,7 +70,7 @@ const pricingServices = [
   },
   {
     title: 'AIGC 动画与概念预演',
-    price: '¥3000+ / 分钟',
+    price: '¥4000+ / 分钟',
     scope: '概念短片、广告分镜、汽车氛围镜头、提案阶段视觉验证。',
     note: '不满半分钟按半分钟计算，超过半分钟不满一分钟按一分钟计算。',
   },
@@ -827,6 +827,9 @@ function App() {
               </div>
               <footer>
                 <span>HAWEO</span>
+                <a href="https://beian.miit.gov.cn/" target="_blank" rel="noreferrer">
+                  蜀ICP备2026036829号-1
+                </a>
                 <span>3D Motion / AIGC / VFX</span>
               </footer>
             </div>
