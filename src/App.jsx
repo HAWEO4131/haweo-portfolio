@@ -773,7 +773,7 @@ function App() {
                 <div>
                   <span>完整报价页</span>
                   <strong>查看交互预算参考与费用边界</strong>
-                  <p>项目可由成都蜃龙文化传播有限公司作为合同及开票主体承接，具体税费以正式合同和开票类型确认为准。</p>
+                  <p>支持公对公合作与按项目开具发票，具体税费以正式合同和开票类型确认为准。</p>
                 </div>
                 <a className="button button-primary" href={pricingPath}>
                   获取预算区间
