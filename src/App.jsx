@@ -80,6 +80,34 @@ const pricingServices = [
   },
 ];
 
+const renderAnimatedPrice = (price) => {
+  const matches = [...price.matchAll(/\d+(?:\.\d+)?/g)];
+  if (!matches.length) return price;
+
+  const parts = [];
+  let cursor = 0;
+
+  matches.forEach((match, index) => {
+    if (match.index > cursor) {
+      parts.push(price.slice(cursor, match.index));
+    }
+
+    parts.push(
+      <span className="pricing-value" data-value={match[0]} key={`${match[0]}-${index}`}>
+        {match[0]}
+      </span>,
+    );
+
+    cursor = match.index + match[0].length;
+  });
+
+  if (cursor < price.length) {
+    parts.push(price.slice(cursor));
+  }
+
+  return parts;
+};
+
 const projectStages = [
   { step: '01', title: '需求拆解', text: '确认传播目标、受众、播放场景、规格、周期和预算，先形成清晰的制作边界。' },
   { step: '02', title: '分镜与风格', text: '将产品卖点、镜头节奏、视觉参考和实现路径整理成可评估的创意方案。' },
@@ -472,37 +500,37 @@ function App() {
         const title = section.querySelector('.section-title-row h2, .contact-inner > h2');
         const intro = section.querySelector('.section-title-row > p, .contact-inner > p');
         const cards = section.querySelectorAll(
-          '.metric-card, .specialty-card, .case-card, .project-card, .pricing-preview-card, .pricing-cta, .process-card, .portrait-frame, .profile-content',
+          '.metric-card, .specialty-card, .case-card, .pricing-preview-card, .pricing-cta, .process-card, .portrait-frame, .profile-content',
         );
         const media = section.querySelectorAll('.case-media, .project-media, .portrait-frame');
 
         gsap.set([kicker, eyebrow, title, intro].filter(Boolean), {
           autoAlpha: 0,
-          y: 70,
+          y: 46,
           clipPath: 'inset(0 0 100% 0)',
         });
-        gsap.set(cards, { autoAlpha: 0, y: 86, scale: 0.96 });
+        gsap.set(cards, { autoAlpha: 0, y: 54, scale: 0.98 });
         gsap.set(media, { clipPath: 'inset(0 0 100% 0)' });
 
         const tl = gsap.timeline({
           defaults: { ease: 'power4.out' },
           scrollTrigger: {
             trigger: section,
-            start: 'top 78%',
+            start: 'top 88%',
             once: true,
           },
         });
 
-        tl.to(kicker, { autoAlpha: 0.1, clipPath: 'inset(0 0 0% 0)', duration: 1.25, y: 0 })
+        tl.to(kicker, { autoAlpha: 0.1, clipPath: 'inset(0 0 0% 0)', duration: 0.82, y: 0 })
           .to([eyebrow, title, intro].filter(Boolean), {
             autoAlpha: 1,
             clipPath: 'inset(0 0 0% 0)',
-            duration: 1.05,
-            stagger: 0.1,
+            duration: 0.72,
+            stagger: 0.07,
             y: 0,
           }, '-=0.84')
-          .to(media, { clipPath: 'inset(0 0 0% 0)', duration: 1.2, stagger: 0.08 }, '-=0.58')
-          .to(cards, { autoAlpha: 1, duration: 1.0, stagger: 0.085, y: 0, scale: 1 }, '-=0.92');
+          .to(media, { clipPath: 'inset(0 0 0% 0)', duration: 0.82, stagger: 0.055 }, '-=0.36')
+          .to(cards, { autoAlpha: 1, duration: 0.68, stagger: 0.045, y: 0, scale: 1 }, '-=0.64');
 
         media.forEach((item) => {
           const visual = item.querySelector('video, img');
@@ -517,6 +545,85 @@ function App() {
               scrub: 0.9,
             },
           });
+        });
+      });
+
+      gsap.utils.toArray('.project-grid').forEach((grid) => {
+        const projectCards = gsap.utils.toArray(grid.querySelectorAll('.project-card'));
+        gsap.set(projectCards, { autoAlpha: 0, y: 42, scale: 0.985 });
+
+        gsap.to(projectCards, {
+          autoAlpha: 1,
+          duration: 0.54,
+          ease: 'power3.out',
+          scale: 1,
+          stagger: 0.035,
+          y: 0,
+          scrollTrigger: {
+            trigger: grid,
+            start: 'top 104%',
+            once: true,
+          },
+        });
+      });
+
+      gsap.utils.toArray('.metric-value').forEach((valueNode) => {
+        const rawValue = valueNode.dataset.value || valueNode.textContent.trim();
+        const target = Number(rawValue.replace(/[^0-9.]/g, ''));
+        if (!target) return;
+        const prefix = rawValue.match(/^[^0-9.]*/)?.[0] || '';
+        const suffix = rawValue.match(/[^0-9.]*$/)?.[0] || '';
+        const hasDecimal = rawValue.includes('.');
+
+        const counter = { value: 0 };
+
+        gsap.to(counter, {
+          value: target,
+          duration: 1.0,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: valueNode.closest('.metric-card'),
+            start: 'top 86%',
+            once: true,
+          },
+          onStart: () => {
+            valueNode.textContent = '0';
+          },
+          onUpdate: () => {
+            const currentValue = hasDecimal ? counter.value.toFixed(1) : String(Math.round(counter.value));
+            valueNode.textContent = `${prefix}${currentValue}${suffix}`;
+          },
+          onComplete: () => {
+            valueNode.textContent = rawValue;
+          },
+        });
+      });
+
+      gsap.utils.toArray('.pricing-value').forEach((valueNode) => {
+        const rawValue = valueNode.dataset.value || valueNode.textContent.trim();
+        const target = Number(rawValue);
+        if (!target) return;
+        const hasDecimal = rawValue.includes('.');
+        const counter = { value: 0 };
+
+        gsap.to(counter, {
+          value: target,
+          duration: 1.05,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: valueNode.closest('.pricing-preview-card'),
+            start: 'top 86%',
+            once: true,
+          },
+          onStart: () => {
+            valueNode.textContent = '0';
+          },
+          onUpdate: () => {
+            valueNode.textContent = hasDecimal ? counter.value.toFixed(1) : String(Math.round(counter.value));
+          },
+          onComplete: () => {
+            valueNode.textContent = rawValue;
+          },
         });
       });
     }, root);
@@ -674,7 +781,7 @@ function App() {
               {metrics.map((item) => (
                 <BorderGlow className="metric-card" key={item.label}>
                   <strong>
-                    {item.value}
+                    <span className="metric-value" data-value={item.value}>{item.value}</span>
                     <span>{item.suffix}</span>
                   </strong>
                   <p>{item.label}</p>
@@ -843,7 +950,7 @@ function App() {
                 {pricingServices.map((item) => (
                   <BorderGlow className="pricing-preview-card" fillOpacity={0.18} glowRadius={36} key={item.title}>
                     <span>{item.title}</span>
-                    <strong>{item.price}</strong>
+                    <strong>{renderAnimatedPrice(item.price)}</strong>
                     <p>{item.scope}</p>
                     <small>{item.note}</small>
                   </BorderGlow>
