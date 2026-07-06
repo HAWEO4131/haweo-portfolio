@@ -198,6 +198,7 @@ button {
 .hero {
   position: relative;
   min-height: 100svh;
+  overflow: hidden;
   isolation: isolate;
 }
 
@@ -244,6 +245,49 @@ button {
   gap: 80px;
   margin: 0 auto;
   padding: 170px 0 82px;
+}
+
+.site-header,
+.hero > video,
+.hero-grid,
+.hero-copy .eyebrow,
+.hero h1,
+.hero-lead,
+.hero-sublead,
+.hero-actions,
+.hero-panel,
+.section-kicker,
+.section-title-row .eyebrow,
+.section-title-row h2,
+.section-title-row > p,
+.contact-inner > .eyebrow,
+.contact-inner > h2,
+.contact-inner > p,
+.metric-card,
+.specialty-card,
+.case-card,
+.project-card,
+.pricing-preview-card,
+.pricing-cta,
+.process-card,
+.portrait-frame,
+.profile-content {
+  will-change: transform, opacity, clip-path;
+}
+
+.hero-copy .eyebrow,
+.hero h1,
+.hero-lead,
+.hero-sublead,
+.hero-actions,
+.section-kicker,
+.section-title-row .eyebrow,
+.section-title-row h2,
+.section-title-row > p,
+.contact-inner > .eyebrow,
+.contact-inner > h2,
+.contact-inner > p {
+  overflow: hidden;
 }
 
 .eyebrow {
@@ -682,6 +726,7 @@ button {
   height: 100%;
   object-fit: cover;
   transition: transform 780ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 
 .case-card:hover video,

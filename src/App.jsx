@@ -15,9 +15,13 @@ import {
   Zap,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import BorderGlow from './BorderGlow.jsx';
 import ClickSpark from './ClickSpark.jsx';
 import DotField from './DotField.jsx';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const navItems = [
   { label: '定位', href: '#profile' },
@@ -434,6 +438,7 @@ function ProjectPreview({ poster, src, title, eager = false }) {
 }
 
 function App() {
+  const shellRef = useRef(null);
   const [activeFilter, setActiveFilter] = useState('all');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const visibleProjects =
@@ -442,6 +447,82 @@ function App() {
       : projects.filter((project) => project.category === activeFilter);
 
   const closeMobileMenu = () => setIsMobileMenuOpen(false);
+
+  useEffect(() => {
+    const root = shellRef.current;
+    if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return undefined;
+    }
+
+    const ctx = gsap.context(() => {
+      gsap.to('.hero > video', {
+        yPercent: 9,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.hero',
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 0.8,
+        },
+      });
+
+      gsap.utils.toArray('.section, .contact-section').forEach((section) => {
+        const kicker = section.querySelector('.section-kicker');
+        const eyebrow = section.querySelector('.section-title-row .eyebrow, .contact-inner > .eyebrow');
+        const title = section.querySelector('.section-title-row h2, .contact-inner > h2');
+        const intro = section.querySelector('.section-title-row > p, .contact-inner > p');
+        const cards = section.querySelectorAll(
+          '.metric-card, .specialty-card, .case-card, .project-card, .pricing-preview-card, .pricing-cta, .process-card, .portrait-frame, .profile-content',
+        );
+        const media = section.querySelectorAll('.case-media, .project-media, .portrait-frame');
+
+        gsap.set([kicker, eyebrow, title, intro].filter(Boolean), {
+          autoAlpha: 0,
+          y: 70,
+          clipPath: 'inset(0 0 100% 0)',
+        });
+        gsap.set(cards, { autoAlpha: 0, y: 86, scale: 0.96 });
+        gsap.set(media, { clipPath: 'inset(0 0 100% 0)' });
+
+        const tl = gsap.timeline({
+          defaults: { ease: 'power4.out' },
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 78%',
+            once: true,
+          },
+        });
+
+        tl.to(kicker, { autoAlpha: 0.1, clipPath: 'inset(0 0 0% 0)', duration: 1.25, y: 0 })
+          .to([eyebrow, title, intro].filter(Boolean), {
+            autoAlpha: 1,
+            clipPath: 'inset(0 0 0% 0)',
+            duration: 1.05,
+            stagger: 0.1,
+            y: 0,
+          }, '-=0.84')
+          .to(media, { clipPath: 'inset(0 0 0% 0)', duration: 1.2, stagger: 0.08 }, '-=0.58')
+          .to(cards, { autoAlpha: 1, duration: 1.0, stagger: 0.085, y: 0, scale: 1 }, '-=0.92');
+
+        media.forEach((item) => {
+          const visual = item.querySelector('video, img');
+          if (!visual) return;
+          gsap.to(visual, {
+            yPercent: -8,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: item,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 0.9,
+            },
+          });
+        });
+      });
+    }, root);
+
+    return () => ctx.revert();
+  }, []);
 
   return (
     <ClickSpark
@@ -453,7 +534,7 @@ function App() {
       sparkRadius={28}
       sparkSize={13}
     >
-      <div className="site-shell">
+      <div className="site-shell" ref={shellRef}>
         <DotField className="site-dot-field" />
         <header className={isMobileMenuOpen ? 'site-header is-menu-open' : 'site-header'}>
           <a className="brand" href="#top" aria-label="返回首页" onClick={closeMobileMenu}>
