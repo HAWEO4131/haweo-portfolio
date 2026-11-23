@@ -17,7 +17,7 @@ for (const base of ['/', '/haweo-portfolio/']) {
     server: { middlewareMode: true, hmr: false },
   });
   try {
-    const { projects, archiveProjects, selectedProjects, showreel, projectFilters } = await server.ssrLoadModule('/src/portfolio.js');
+    const { projects, archiveProjects, selectedProjects, showreel, projectFilters, videoPath, posterPath } = await server.ssrLoadModule('/src/portfolio.js');
     check(projects.length === 28, 'All previous unique project films must remain accessible.');
     check(archiveProjects.length === 27, 'Only the hero showreel is excluded from the archive.');
     check(selectedProjects.length === 7 && selectedProjects.every(Boolean), 'Seven real featured projects are required.');
@@ -26,11 +26,19 @@ for (const base of ['/', '/haweo-portfolio/']) {
     check(projectFilters.slice(1).every((filter) => archiveProjects.some((project) => project.category === filter.id)), 'Each category must contain projects.');
     for (const project of projects) {
       check(project.displayTitle && project.summary, 'Projects need a title and description.');
-      for (const asset of [project.video, project.poster]) {
+      for (const asset of [project.video, project.poster, project.screeningVideo].filter(Boolean)) {
         check(asset.startsWith(base + 'assets/'), 'Asset URLs must support the deployment base path.');
         await access(resolve(root, 'public', asset.slice(base.length)));
         checks++;
       }
+    }
+    for (const project of projects.filter((item) => item.screeningVideo)) {
+      const preview = await stat(resolve(root, 'public', project.video.slice(base.length)));
+      check(preview.size < 1024 * 1024, project.id + ' preview must stay below 1 MiB.');
+    }
+    for (const asset of [videoPath('hero_mobile.mp4'), posterPath('hero_mobile.mp4')]) {
+      await access(resolve(root, 'public', asset.slice(base.length)));
+      checks++;
     }
   } finally {
     await server.close();
@@ -40,9 +48,19 @@ for (const base of ['/', '/haweo-portfolio/']) {
 const pricing = await readFile(resolve(root, 'public/pricing/index.html'), 'utf8');
 const builtPricing = await readFile(resolve(root, 'dist/pricing/index.html'), 'utf8');
 const builtHome = await readFile(resolve(root, 'dist/index.html'), 'utf8');
+for (const second of ['01', '06', '12']) {
+  const still = await stat(resolve(root, 'dist/assets/studies/terracotta-' + second + '.webp'));
+  check(still.size > 0 && still.size < 80000, 'Shot-study stills must ship as lightweight images.');
+}
+for (const asset of ['videos/optimized/portrait_motion.mp4', 'posters/portrait_motion.webp']) {
+  await assert.rejects(access(resolve(root, 'dist/assets', asset)), { code: 'ENOENT' });
+  checks++;
+}
 check(pricing === builtPricing, 'The independent pricing page must ship unchanged.');
 check(pricing.includes('¥4000+'), 'The existing AIGC price must be preserved.');
 check(builtHome.includes('id="root"') && !builtHome.includes('服务预算参考'), 'The home entry must not become the pricing page.');
+const sidePage = await readFile(resolve(root, 'dist/longxiaogou/index.html'), 'utf8');
+check(sidePage.includes('<h1>龙小狗</h1>') && sidePage.includes('href="../#works"'), 'The separate project entrance must have a page and a working return path.');
 await access(resolve(root, 'dist/font-licenses/Manrope-OFL.txt'));
 checks++;
 await access(resolve(root, 'dist/font-licenses/NotoSansSC-OFL.txt'));

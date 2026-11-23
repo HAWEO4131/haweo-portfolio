@@ -8,17 +8,22 @@ const repoName = process.env.GITHUB_REPOSITORY?.split('/')[1];
 export default defineConfig({
   plugins: [
     {
-      name: 'serve-static-pricing-page',
+      name: 'serve-portfolio-subpages',
       configureServer(server) {
-        server.middlewares.use('/pricing/', (req, res, next) => {
-          if (req.url && req.url !== '/' && req.url !== '/index.html') {
-            next();
+        server.middlewares.use((req, res, next) => {
+          if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+          const { pathname, search } = new URL(req.url || '/', 'http://localhost');
+          const base = server.config.base;
+          if (!pathname.startsWith(base)) return next();
+          const entry = /^(pricing|longxiaogou)(\/(?:index\.html)?)?$/.exec(pathname.slice(base.length));
+          if (!entry) return next();
+          if (!entry[2]) {
+            res.writeHead(308, { Location: pathname + '/' + search });
+            res.end();
             return;
           }
-
-          const pricingHtml = readFileSync(resolve(process.cwd(), 'public/pricing/index.html'), 'utf-8');
           res.setHeader('Content-Type', 'text/html; charset=utf-8');
-          res.end(pricingHtml);
+          res.end(req.method === 'HEAD' ? undefined : readFileSync(resolve(server.config.publicDir, entry[1], 'index.html')));
         });
       },
     },

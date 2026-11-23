@@ -18,7 +18,7 @@ from fontTools.varLib.instancer import instantiateVariableFont
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "src/assets/fonts"
 CACHE = Path(tempfile.gettempdir()) / "haweo-font-sources"
-SOURCES = ["src/App.jsx", "src/ProjectMedia.jsx", "src/portfolio.js", "public/pricing/index.html", "public/pricing/pricing-data.js", "public/pricing/pricing.js"]
+SOURCES = ["src/App.jsx", "src/ProjectMedia.jsx", "src/portfolio.js", "public/pricing/index.html", "public/pricing/pricing-data.js", "public/pricing/pricing.js", "public/longxiaogou/index.html"]
 FAMILIES = [
     ("manrope", "Manrope", "b31870aff700ab7a1d74fa0c6887d95beb9e0037", 800),
     ("notosanssc", "NotoSansSC", "a85815a42757630ce188fdad368c2dfc444d4773", 600),

@@ -55,6 +55,7 @@ document.addEventListener('keydown', (event) => {
 window.matchMedia('(min-width: 901px)').addEventListener('change', (event) => { if (event.matches) setMenu(false); });
 
 const previews = [...document.querySelectorAll('.media video')];
+const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
 const visible = new Set();
 const dialog = $('#project-viewer');
 const viewerVideo = dialog.querySelector('video');
@@ -63,28 +64,36 @@ let previewsPaused = false;
 let previousFocus;
 let previousOverflow;
 
-function syncPreviews() {
-  previews.forEach((video) => {
-    if (!visible.has(video) || previewsPaused || reduced.matches || document.hidden || dialog.open) {
-      video.pause();
-    } else {
-      if (!video.getAttribute('src')) video.src = video.dataset.src;
-      video.play().catch(() => video.classList.remove('has-frame'));
-    }
-  });
+function syncPreview(video) {
+  const posterOnly = canHover.matches && !video.closest('.work-open').matches(':hover, :focus-visible');
+  if (posterOnly || reduced.matches) video.classList.remove('has-frame');
+  if (!visible.has(video) || posterOnly || previewsPaused || reduced.matches || navigator.connection?.saveData || document.hidden || dialog.open) {
+    video.pause();
+    return;
+  }
+  if (!video.getAttribute('src')) video.src = video.dataset.src;
+  video.play().catch(() => video.classList.remove('has-frame'));
 }
+const syncPreviews = () => previews.forEach(syncPreview);
 const mediaObserver = new IntersectionObserver((entries) => {
-  entries.forEach(({ target, isIntersecting }) => { if (isIntersecting) visible.add(target); else visible.delete(target); });
-  syncPreviews();
+  entries.forEach(({ target, isIntersecting, intersectionRatio }) => {
+    if (isIntersecting && intersectionRatio >= 0.08) visible.add(target); else visible.delete(target);
+    syncPreview(target);
+  });
 }, { threshold: 0.08 });
 previews.forEach((video) => {
+  const button = video.closest('.work-open');
+  for (const event of ['pointerenter', 'pointerleave', 'focus', 'blur']) {
+    button.addEventListener(event, () => syncPreview(video));
+  }
   video.addEventListener('playing', () => video.classList.add('has-frame'));
   video.addEventListener('error', () => video.classList.remove('has-frame'));
   mediaObserver.observe(video);
 });
 document.addEventListener('visibilitychange', syncPreviews);
+canHover.addEventListener('change', syncPreviews);
 function syncMotionPreference() {
-  previewToggle.hidden = reduced.matches;
+  previewToggle.hidden = reduced.matches || Boolean(navigator.connection?.saveData);
   if (reduced.matches) previews.forEach((video) => video.classList.remove('has-frame'));
   syncPreviews();
 }

@@ -1,5 +1,6 @@
 export const videoPath = (name) => `${import.meta.env.BASE_URL}assets/videos/optimized/${name}`;
 export const posterPath = (name) => `${import.meta.env.BASE_URL}assets/posters/${name.replace(/\.mp4$/, '.webp')}`;
+const screeningIds = new Set(['product_gub_glasses', 'porsche_render', 'tech_chip', 'naked_eye_terracotta', 'naked_eye_cube']);
 
 export const projectFilters = [
   { id: 'all', label: '全部' },
@@ -15,7 +16,7 @@ const sourceProjects = [
     type: 'Showreel',
     category: 'showreel',
     video: videoPath('hero_showreel.mp4'),
-    summary: '快速展示产品动画、展厅视觉、AIGC 与 VFX 大屏方向，适合作为初步能力概览。',
+    summary: '车身反光、芯片线路、裸眼大屏与粒子浪，四组镜头组成这次的作品集短片。',
     value: '让客户在一分钟内理解整体风格、项目跨度和交付能力。',
     featured: true,
   },
@@ -24,7 +25,7 @@ const sourceProjects = [
     type: 'Tech Product',
     category: 'product',
     video: videoPath('tech_chip.mp4'),
-    summary: '围绕科技硬件的结构、光效、材质和品牌感建立高质感产品镜头。',
+    summary: '沿芯片的线路点亮光流，冷蓝逐渐转为暖金，画面聚焦在中央的处理器。',
     value: '适合发布会、官网首屏、产品解释和科技品牌提案。',
   },
   {
@@ -32,7 +33,7 @@ const sourceProjects = [
     type: 'Product Animation',
     category: 'product',
     video: videoPath('product_gub_glasses.mp4'),
-    summary: '通过材质灯光、镜头运动和功能细节，把产品从静态图转化为可传播内容。',
+    summary: '镜架在光里转动，镜片的轮廓和镀膜色彩随角度变化。',
     value: '适合电商、社媒短片、新品发布和招商展示。',
   },
   {
@@ -261,6 +262,7 @@ export const projects = sourceProjects.map((project) => {
     id,
     displayTitle: displayTitles[id] || project.title,
     poster: posterPath(filename),
+    screeningVideo: screeningIds.has(id) ? `${import.meta.env.BASE_URL}assets/videos/screening/${filename}` : undefined,
     note: caseNotes[id],
   };
 });
