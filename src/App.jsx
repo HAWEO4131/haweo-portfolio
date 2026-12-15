@@ -3,12 +3,14 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { archiveProjects, posterPath, projectFilters, selectedProjects, showreel, videoPath } from './portfolio.js';
+import { AigcPortal, studioPath } from './AigcPortal.jsx';
 import { ProjectPreview, ProjectViewer, useMediaQuery } from './ProjectMedia.jsx';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const navItems = [
   { label: '作品', href: '#works' },
+  { label: 'AIGC', href: studioPath },
   { label: '拆解', href: '#shot-notes' },
   { label: '合作', href: '#collaboration' },
   { label: '联系', href: '#contact' },
@@ -211,6 +213,7 @@ function App() {
             <div className="filter-bar" role="group" aria-label="作品分类">
               {projectFilters.map((filter) => <button type="button" key={filter.id} aria-pressed={activeFilter === filter.id} className={activeFilter === filter.id ? 'is-active' : ''} onClick={() => setActiveFilter(filter.id)}>{filter.label}</button>)}
             </div>
+            {activeFilter === 'aigc' && <a className="text-link" href={studioPath}>进入 AIGC 作品集 <ArrowUpRight size={16} aria-hidden="true" /></a>}
             <span className="section-count" aria-live="polite">{visibleProjects.length} 件作品</span>
           </div>}
           <div id="work-list" className="work-grid" ref={galleryRef}>
@@ -220,6 +223,8 @@ function App() {
             <button className="text-button" type="button" onClick={() => toggleArchive(true)}>{showArchive ? '收起档案' : '浏览全部作品 (' + archiveProjects.length + ')'}{showArchive ? <ArrowUp size={20} /> : <ArrowRight size={20} />}</button>
           </div>
         </section>
+
+        <AigcPortal />
 
         <section id="shot-notes" className="shot-study page-width" aria-labelledby="study-title">
           <span id="profile" className="anchor-alias" />

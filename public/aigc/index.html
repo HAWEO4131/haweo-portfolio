@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN" data-type="service" data-radius="sharp" data-buttons="tonal" data-motion="live">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="page-type" content="service">
+  <meta name="site-kind" content="other">
+  <meta name="theme-color" content="#101110">
+  <meta name="description" content="HAWEO 的 AIGC 概念短片与交互作品。拖动分镜，观看汽车、广告和文旅影像，或从地图翻开云南六日自驾手记。">
+  <title>AIGC 影像与交互作品 | HAWEO</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AIGC 影像与交互作品 · HAWEO">
+  <meta property="og:description" content="从沙丘里驶出的车，到晴雪中的普达措。看概念片，翻旅行手记。">
+  <meta property="og:image" content="https://www.haweo.cn/aigc/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://www.haweo.cn/aigc/">
+  <link rel="icon" href="../haweo-mark.svg" type="image/svg+xml">
+  <link rel="preload" as="font" href="media/mark.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="../assets/fonts/Manrope-Portfolio.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="media/han.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/motion/motion.css">
+  <link rel="stylesheet" href="assets/moments/picture-develops/moment.css">
+  <link rel="stylesheet" href="studio.css">
+  <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),2500)</script>
+  <script defer src="works.js"></script>
+  <script defer src="studio.js"></script>
+  <script defer src="animate.js"></script>
+</head>
+<body>
+  <!-- HAWEO · service / photo / picture-develops · ink, neutral white and green · local Manrope + Noto Sans SC -->
+  <header class="nav">
+  <a class="skip-link" href="#interactive">跳到作品内容</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol viewBox="0 0 24 24" id="i-diagonal"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol viewBox="0 0 24 24" id="i-arrow"><path d="M3 12h17m-8-8 8 8-8 8"/></symbol>
+    <symbol viewBox="0 0 24 24" id="i-play"><path fill="currentColor" stroke="none" d="M6 3 21 12 6 21Z"/></symbol>
+    <symbol viewBox="0 0 24 24" id="i-copy"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></symbol>
+    <symbol viewBox="0 0 24 24" id="i-close"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol viewBox="0 0 24 24" id="i-reset"><path d="M5 5v6h6M5 11a8 8 0 1 1 1.8 7"/></symbol>
+  </svg>
+    <div class="wrap nav__bar">
+      <a class="logo" href="../" aria-label="HAWEO 首页">HAWEO</a>
+      <nav aria-label="专区导航">
+        <a class="nav-link" href="#interactive">交互作品</a>
+        <a class="nav-link" href="#films">概念短片</a>
+        <a class="nav-link contact" href="../#contact">联系</a>
+      </nav>
+      <a class="return" href="../">返回主站 <svg class="up-right"><use href="#i-diagonal"/></svg></a>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero hero--photo" data-enter aria-labelledby="title">
+      <div class="screen">
+        <div class="negative">
+          <img class="hero__bg" width="1280" height="720" fetchpriority="high" src="media/dune.webp" data-source="client" data-subject="V27" alt="日落前，V27 越过沙脊，车后扬起金色沙尘">
+          <div class="ridge"><div class="mast">
+            <h1 id="title" data-enter-whole aria-label="AIGC 影像与交互作品">AI<span>G</span>C</h1>
+          </div></div>
+          <video id="scrub-video" muted playsinline preload="none" aria-hidden="true"></video>
+        </div>
+        <div class="wrap cover-line">
+          <div class="cover-copy"><p class="issue" id="issue">HAWEO　/　作品选辑</p><p class="hero__lead">影像与交互作品</p></div>
+          <a href="#interactive" class="cover-to" aria-label="浏览作品"><span>浏览作品</span><svg class="down"><use href="#i-arrow"/></svg></a>
+        </div>
+        <button type="button" class="undo" hidden><svg><use href="#i-reset"/></svg>回到封面</button>
+      </div>
+      <div class="wrap bench">
+        <button type="button" class="watch btn btn--primary" data-open="v27" aria-label="播放短片《逐沙》" aria-haspopup="dialog">
+          <span class="disc"><svg><use href="#i-play"/></svg></span>
+          <span>V27 · 逐沙<small>播放短片</small></span>
+        </button>
+        <noscript><a href="media/v27.mp4">播放短片《逐沙》</a></noscript>
+        <div class="timeline">
+          <div class="strip" aria-hidden="true"><i></i></div>
+          <input id="frames" class="track" type="range" min="0" max="167" value="52" step="1" aria-label="拖动分镜，查看逐沙的画面">
+        </div>
+        <div class="counter"><output for="frames" aria-live="off">00:02:04</output><small><label for="frames" id="hint">拖动分镜</label></small></div>
+        <p class="sr" role="status" id="frame-state"></p>
+      </div>
+    </section>
+    <section class="section interactive" id="interactive" tabindex="-1" aria-labelledby="interactive-heading">
+      <div class="wrap">
+        <div class="head"><h2 id="interactive-heading">交互作品</h2><span lang="en">Interactive</span></div>
+        <div id="stories"></div>
+        <noscript><a href="yunnan/">晴时有雪 · 云南六日自驾手记 ↗</a></noscript>
+      </div>
+    </section>
+    <section class="section films" id="films" aria-labelledby="film-heading">
+      <div class="wrap">
+        <div class="head"><h2 id="film-heading">概念短片</h2><span lang="en">Films</span></div>
+        <div class="projection">
+          <ol id="reels" aria-label="短片目录"></ol>
+          <button type="button" class="monitor m-zoom" aria-haspopup="dialog" data-open="v27" aria-label="播放短片《逐沙》">
+            <img id="still" width="1280" height="720" loading="lazy" decoding="async" src="media/v27.webp" srcset="media/v27-m.webp 672w, media/v27.webp 1280w" sizes="(max-width:920px) 91vw, 53vw" data-source="client" data-subject="V27" alt="V27 扬起沙浪">
+            <span class="disc"><svg><use href="#i-play"/></svg></span>
+          </button>
+        </div>
+        <div class="closing-row">
+          <p class="credit">短片为独立创作的 AI 概念影像。片中涉及的品牌与商标归各自权利人所有。</p>
+          <a href="../#contact" class="pitch btn">联系与合作 <svg class="up-right"><use href="#i-diagonal"/></svg></a>
+        </div>
+        <noscript><p>开启 JavaScript 后可查看片单、分镜和播放控件。</p></noscript>
+      </div>
+    </section>
+  </main>
+  <footer class="closing">
+    <div class="wrap">
+      <a class="home-link" href="../#works">HAWEO <span>回到作品集 <svg class="up-right"><use href="#i-diagonal"/></svg></span></a>
+      <div class="foot"><span>© HAWEO</span><a href="#top">回到顶部 <svg class="up"><use href="#i-arrow"/></svg></a></div>
+    </div>
+  </footer>
+  <dialog id="cinema" aria-labelledby="film-name">
+    <div class="screening">
+      <div class="player-top">
+        <div><span class="player-label">HAWEO　/　AIGC</span><h2 id="film-name"></h2></div>
+        <button class="disc close" type="button" aria-label="关闭短片" autofocus><svg><use href="#i-close"/></svg></button>
+      </div>
+      <div class="player">
+        <video id="movie" playsinline controls preload="none"></video>
+        <div class="fallback" hidden><p>这个浏览器暂时无法播放。</p><a id="standalone" href="media/v27.mp4" target="_blank" rel="noopener">单独打开影片 ↗</a></div>
+      </div>
+      <div class="tools">
+        <div id="cues" role="group" aria-label="跳至镜头"></div>
+        <div class="play-tools">
+          <button type="button" class="copy"><svg><use href="#i-copy"/></svg><span>复制链接</span></button>
+          <button type="button" class="next">下一部 <svg><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+      <div class="film-note"><p id="synopsis"></p><span id="format"></span></div>
+      <p id="notice" role="status"></p>
+      <input id="manual" readonly aria-label="手动复制作品地址" hidden>
+    </div>
+  </dialog>
+</body>
+</html>

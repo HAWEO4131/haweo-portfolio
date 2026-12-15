@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f2e9">
+  <meta name="description" content="晴时有雪，云南六日自驾手记。看 17 张旅行实拍，沿会动的地图从成都开到丽江、香格里拉，再经攀枝花回家。">
+  <title>晴时有雪 · 云南六日自驾路线篇 | HAWEO</title>
+  <meta property="og:title" content="晴时有雪 · 云南六日自驾">
+  <meta property="og:description" content="从成都出发。两次到纳帕海，中间隔着一场雪。">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://www.haweo.cn/aigc/yunnan/share.jpg">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://www.haweo.cn/aigc/yunnan/">
+  <link rel="icon" href="../../haweo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="folio.css">
+  <link rel="preload" href="assets/title.woff2" as="font" type="font/woff2" crossorigin>
+  <script defer src="atlas.js"></script>
+  <script defer src="map.js"></script>
+  <script defer src="scenes.js"></script>
+  <script defer src="folio.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols" width="0" height="0">
+    <symbol id="left" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></symbol>
+    <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M2 5h2M2 12h2M2 19h2"/></symbol>
+    <symbol id="sheets" viewBox="0 0 24 24"><path d="M6 17H3V3h12v3M9 8h12v13H9z"/></symbol>
+  </svg>
+  <header class="mast">
+    <a href="../#interactive" id="back"><svg aria-hidden="true"><use href="#left"/></svg><span><b>HAWEO</b> AIGC</span></a>
+    <p>云南六日自驾 <i>/</i> 路线篇</p>
+    <button id="route" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#list"/></svg>六日行程</button>
+  </header>
+  <main>
+    <article aria-label="旅行影集">
+      <div id="frame">
+        <button id="expand" aria-haspopup="dialog" aria-label="放大旅行照片">
+          <img id="photo" src="assets/photos/steppe-m.webp" srcset="assets/photos/steppe-m.webp 960w, assets/photos/steppe-l.webp 1920w" sizes="(max-width: 840px) 100vw, 58vw" alt="湖水围住了纳帕海金色的草甸" fetchpriority="high">
+          <span class="enlarge"><svg aria-hidden="true"><use href="#plus"/></svg></span>
+        </button>
+        <div id="end" hidden>
+          <div class="mileage"><img src="assets/atlas/house.webp" alt="回到家中"><strong>2,185.7 <small>km</small></strong><span>成都出发，回到成都</span></div>
+          <button id="again">从头再看 <svg aria-hidden="true"><use href="#left"/></svg></button>
+        </div>
+      </div>
+      <div class="folio-line">
+        <div class="credit"><span id="position"></span><span id="subject"></span></div>
+        <div class="pager">
+          <button id="prev" aria-label="上一张"><svg aria-hidden="true"><use href="#left"/></svg></button>
+          <button id="next" aria-label="下一张"><svg aria-hidden="true"><use href="#left"/></svg></button>
+        </div>
+      </div>
+      <div class="essay" aria-live="polite" aria-atomic="true">
+        <div class="heading"><h1>晴时有雪</h1><span id="number">云南 · 2026</span></div>
+        <p id="prose">从成都出发，开过 2,185.7 公里。两次到纳帕海，中间隔着一场雪。</p>
+      </div>
+    </article>
+    <section id="atlas" aria-label="分日路线和动图">
+      <div class="map-panel">
+        <div class="playback">
+          <button data-world aria-pressed="true">全程</button>
+          <span class="map-state"></span>
+          <button data-run><i></i><span>播放全程</span></button>
+        </div>
+        <div id="days" role="group" aria-label="选择日期"></div>
+      </div>
+      <div class="map-stage"></div>
+      <div class="attribution"><span>路线示意 · 供行程参考</span><a rel="noopener noreferrer" target="_blank" href="https://www.openstreetmap.org/copyright">© OpenStreetMap 贡献者</a></div>
+      <div class="paper-line"><span class="map-desc"></span><button data-inset hidden></button></div>
+    </section>
+  </main>
+  <footer>
+    <span>旅行实拍 <i>/</i> AI 辅助编排与交互</span>
+    <button id="info" aria-haspopup="dialog">制作与地图来源 <svg aria-hidden="true"><use href="#diagonal"/></svg></button>
+  </footer>
+  <dialog id="viewer" aria-label="全屏照片">
+    <button class="close" aria-label="关闭全屏照片" autofocus><svg aria-hidden="true"><use href="#x"/></svg></button>
+    <img id="large" alt="">
+    <div class="viewer-line">
+      <button id="vprev" aria-label="上一张"><svg aria-hidden="true"><use href="#left"/></svg></button>
+      <span id="label" aria-live="polite"></span>
+      <button id="vnext" aria-label="下一张"><svg aria-hidden="true"><use href="#left"/></svg></button>
+    </div>
+  </dialog>
+  <dialog class="sheet" id="itinerary" aria-labelledby="route-title">
+    <div class="sheet-head">
+      <h2 id="route-title">六日行程</h2>
+      <button class="close" aria-label="关闭行程" autofocus><svg aria-hidden="true"><use href="#x"/></svg></button>
+    </div>
+    <p class="date">2026.12.07 — 12.12　 /　 2,185.7 km</p>
+    <div id="choose"></div>
+    <button id="copy"><svg aria-hidden="true"><use href="#sheets"/></svg><span role="status">复制六日行程</span></button>
+    <textarea id="fallback" rows="7" aria-label="长按或按 Ctrl+C 复制行程" readonly hidden></textarea>
+  </dialog>
+  <dialog class="sheet" id="about" aria-labelledby="about-title">
+    <div class="sheet-head">
+      <h2 id="about-title">关于路线篇</h2>
+      <button class="close" aria-label="关闭说明" autofocus><svg aria-hidden="true"><use href="#x"/></svg></button>
+    </div>
+    <p>这趟旅行发生在 2026 年 12 月。17 幅照片取自沿途实拍，插画与小车来自同一趟旅行的地图动画。第六天没有收录照片，用里程作结。AI 参与选编、排版和交互实现。</p>
+    <p>地图北向上，各幅比例不同。根据到访地点与公开道路绘制，局部路段、折返与环湖走向有简化。里程取自行程记录，动画没有使用连续 GPS 轨迹，不能用于导航。</p>
+    <p>道路、水面和点位 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap 贡献者</a>。路线参考 <a href="https://project-osrm.org/">OSRM</a>，<a href="atlas.js" download>派生数据</a>按 <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a> 提供。</p>
+    <p>地形来自 <a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a>（USGS GMTED2010、SRTM 等，<a href="assets/atlas/TerrainCredits.txt">完整署名</a>），河流参考 <a href="https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/">Natural Earth</a>。</p>
+    <p>字形与许可　<a href="assets/notoserifsc-OFL.txt">Noto Serif SC</a> · <a href="../../font-licenses/NotoSansSC-OFL.txt">Noto Sans SC</a> · <a href="../../font-licenses/Manrope-OFL.txt">Manrope</a></p>
+  </dialog>
+  <noscript>请开启 JavaScript，查看分日照片与路线。</noscript>
+</body>
+</html>

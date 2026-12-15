@@ -1,0 +1,67 @@
+/* Only the extra glyphs used by this project. Preserve the shared pricing and portfolio fonts. */
+@font-face {
+  font-family: "Portal SC"; font-weight: 400 600; font-display: swap;
+  src: url("/aigc/media/portal.woff2") format("woff2");
+  unicode-range: U+4E13, U+4E24, U+4E92, U+53F3, U+5757, U+5DE6, U+5E45, U+62CD, U+62D6, U+6674, U+6C99, U+6ED1, U+96EA;
+}
+.aigc-portal {
+  padding: 36px 0 88px; border-top: 1px solid var(--line);
+  font-family: "Manrope", "Portal SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.aigc-portal > .section-heading { align-items: center; }
+.aigc-portal h2 { font-size: 2.25rem; font-weight: 800; letter-spacing: -.05em; }
+.double-frame {
+  --stop: max(18%, 200px);
+  --at: calc(var(--stop) + (100% - 2 * var(--stop)) * var(--fraction));
+  position: relative; display: grid; grid-template-columns: var(--at) 1fr; height: clamp(320px,35vw,620px);
+  isolation: isolate; background: #202420; color: #fff;
+}
+.double-frame > a { position: relative; overflow: hidden; outline-offset: -4px; container-type: inline-size; }
+.double-frame > a > img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+.double-frame > a > span {
+  position: absolute; inset: auto 0 0; padding: 20% clamp(24px,3vw,52px) 32px; padding-inline: min(clamp(24px,3vw,52px),9cqi); pointer-events: none;
+  background: linear-gradient(transparent,rgba(6,9,6,.74)); display: flex; flex-direction: column; align-items: start;
+}
+.double-frame .cut-book > span { align-items: end; }
+.double-frame small { font-size: 14px; line-height: 1.4; color: #efefed; }
+.double-frame b { font-size: clamp(24px,2.1vw,38px); font-size: min(15cqi,clamp(24px,2.1vw,38px)); white-space: nowrap; font-weight: 500; display: inline-flex; gap: 10px; align-items:center; margin-top: 8px; }
+.double-frame b svg { width: .86em; height: .86em; }
+.cut-control { position: absolute; pointer-events: none; left: var(--stop); top: 50%; width: calc(100% - 2 * var(--stop)); height: 52px; transform: translateY(-50%); }
+.cut-control::before { content: ''; position: absolute; top: 50%; left: var(--split); transform: translate(-50%,-50%); height: clamp(320px,35vw,620px); width: 1px; background: #f2f3eb; pointer-events: none; }
+.cut-control i { position: absolute; top: 50%; left: var(--split); transform: translate(-50%,-50%); pointer-events: none; width: 46px; height: 46px; display: grid; place-items:center; color: var(--accent); border: 1px solid #eee; background: var(--bg); border-radius: 50%; }
+.cut-control input {
+  position: absolute; left: -26px; margin: 0; width: calc(100% + 52px); height: 100%;
+  appearance: none; -webkit-appearance: none; opacity: 0; cursor: ew-resize; touch-action: pan-y; pointer-events: auto;
+  clip-path: inset(0 calc((100% - 52px) * (1 - var(--fraction))) 0 calc((100% - 52px) * var(--fraction)));
+}
+.cut-control input:active { clip-path: none; }
+.cut-control input::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; width: 52px; height: 52px; }
+.cut-control input::-moz-range-thumb { width: 52px; height: 52px; border: 0; }
+.cut-control input:is(:active,:focus-visible) + i { color: var(--bg); background: var(--accent); outline: 2px solid var(--bg); outline-offset: 1px; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .double-frame img, .double-frame b svg { transition: transform .48s cubic-bezier(.22,1,.36,1); }
+  .double-frame a:hover img { transform:scale(1.026); }
+  .double-frame a:hover svg { transform:translate(3px,-3px); color: var(--accent); }
+}
+@media(max-width: 760px) {
+  .aigc-portal { padding: 32px 0 56px; }
+  .aigc-portal .section-heading h2 { font-size: 30px; }
+  .double-frame { --stop: 110px; }
+  .double-frame, .cut-control::before { height: clamp(280px,76vw,380px); }
+  .double-frame > a > span { padding: 64px 15px 22px; }
+  .double-frame small { font-size: 13px; }
+  .double-frame b { font-size: 18px; gap: 6px; white-space: nowrap; }
+  @container (width < 131px) {
+    .double-frame > a > span { padding-inline: 9px; }
+    .double-frame b svg { display: none; }
+    .double-frame small { font-size: 12px; }
+  }
+  .cut-control i { width: 40px; height: 40px; }
+}
+@media(max-width: 360px) {
+  .double-frame { --stop: 96px; }
+  .double-frame > a > span { padding-inline: 11px; }
+  .double-frame b { font-size: 16px; }
+  .double-frame small { font-size: 12px; }
+}
+
