@@ -10,8 +10,8 @@
   <title>AIGC 影像与交互作品 | HAWEO</title>
   <meta property="og:type" content="website">
   <meta property="og:title" content="AIGC 影像与交互作品 · HAWEO">
-  <meta property="og:description" content="从沙丘里驶出的车，到晴雪中的普达措。看概念片，翻旅行手记。">
-  <meta property="og:image" content="https://www.haweo.cn/aigc/share.jpg">
+  <meta property="og:description" content="电光勾出星纪元 ES，雪飘进普达措的树林。看《电生》，翻云南手记。">
+  <meta property="og:image" content="https://www.haweo.cn/aigc/diansheng/share.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://www.haweo.cn/aigc/">
@@ -23,6 +23,9 @@
   <link rel="stylesheet" href="assets/moments/picture-develops/moment.css">
   <link rel="stylesheet" href="studio.css">
   <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),2500)</script>
+  <link rel="stylesheet" href="diansheng/film.css">
+  <script defer src="diansheng/publish.js"></script>
+  <script defer src="diansheng/film.js"></script>
   <script defer src="works.js"></script>
   <script defer src="studio.js"></script>
   <script defer src="animate.js"></script>
@@ -30,7 +33,7 @@
 <body>
   <!-- HAWEO · service / photo / picture-develops · ink, neutral white and green · local Manrope + Noto Sans SC -->
   <header class="nav">
-  <a class="skip-link" href="#interactive">跳到作品内容</a>
+  <a class="skip-link" href="#film-es">跳到主推作品</a>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
     <symbol viewBox="0 0 24 24" id="i-diagonal"><path d="M5 19 19 5M5 5h14v14"/></symbol>
     <symbol viewBox="0 0 24 24" id="i-arrow"><path d="M3 12h17m-8-8 8 8-8 8"/></symbol>
@@ -50,15 +53,56 @@
     </div>
   </header>
   <main id="top">
-    <section class="hero hero--photo" data-enter aria-labelledby="title">
+    <section class="es-case" id="film-es" aria-labelledby="es-name">
+      <div class="wrap es-board">
+        <div class="es-plate">
+          <picture>
+            <img class="es-photo" src="diansheng/media/light-1728.webp" srcset="diansheng/media/light-960.webp 960w, diansheng/media/light-1728.webp 1728w, diansheng/media/light-2592.webp 2592w" sizes="(max-width:680px) 112vw, 100vw" width="2592" height="1080" alt="闪电在岩谷落下，电弧沿轮廓勾出星纪元 ES" fetchpriority="high" data-source="client" data-subject="星纪元 ES">
+          </picture>
+          <video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+          <button type="button" class="es-reset" hidden>回到封面 <svg aria-hidden="true"><use href="#i-reset"/></svg></button>
+        </div>
+        <div class="hero-text es-marquee">
+          <div class="es-heading">
+            <h1 id="es-name">
+              <img src="diansheng/film-title.svg" alt="电生" width="386" height="138">
+              <span class="es-sub"><b>星途星纪元 ES</b><span>AIGC　/　独立概念短片</span></span>
+            </h1>
+          </div>
+          <div class="es-run">
+            <div class="es-options">
+              <button type="button" class="es-primary btn btn--primary" data-es-play="film" aria-haspopup="dialog" aria-describedby="es-flash">
+                <svg aria-hidden="true"><use href="#i-play"/></svg><span data-film-label>播放正片</span><time datetime="PT61.667S">01:02</time>
+              </button>
+              <button type="button" class="es-secondary" data-es-play="teaser" aria-haspopup="dialog" aria-describedby="es-flash">12 秒预告</button>
+            </div>
+            <p class="es-warning" id="es-flash">片中含密集闪光</p>
+          </div>
+        </div>
+        <div class="es-dock">
+          <div class="es-track">
+            <div class="es-take"><b>第 27 镜　显形</b><label class="es-status" for="es-scrub">拖动查看显形过程</label></div>
+            <div class="es-timeline">
+              <div class="es-sprocket" aria-hidden="true"><i></i></div>
+              <input id="es-scrub" class="es-range" type="range" min="0" max="78" value="28" step="1" aria-label="拖动分镜，查看车身显形的 79 帧" aria-describedby="es-flash">
+            </div>
+            <div class="es-time"><output for="es-scrub" aria-live="off">00:42:12</output><span>24 FPS</span></div>
+          </div>
+          <div class="es-cut"><a data-es-case href="diansheng/">作品与镜头笔记 <svg class="up-right" aria-hidden="true"><use href="#i-diagonal"/></svg></a><button type="button" data-es-other>换封面 · 逐沙 <svg class="up-right" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+        </div>
+        <noscript><a class="es-fallback" href="diansheng/media/teaser.mp4">观看 12 秒预告，含密集闪光</a></noscript>
+      </div>
+    </section>
+    <section id="v27-cover" hidden class="hero hero--photo" data-enter aria-labelledby="title">
       <div class="screen">
         <div class="negative">
-          <img class="hero__bg" width="1280" height="720" fetchpriority="high" src="media/dune.webp" data-source="client" data-subject="V27" alt="日落前，V27 越过沙脊，车后扬起金色沙尘">
+          <img class="hero__bg" width="1280" height="720" loading="lazy" src="media/dune.webp" data-source="client" data-subject="V27" alt="日落前，V27 越过沙脊，车后扬起金色沙尘">
           <div class="ridge"><div class="mast">
             <h1 id="title" data-enter-whole aria-label="AIGC 影像与交互作品">AI<span>G</span>C</h1>
           </div></div>
           <video id="scrub-video" muted playsinline preload="none" aria-hidden="true"></video>
         </div>
+        <button type="button" data-es-back class="es-back">返回《电生》 <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
         <div class="wrap cover-line">
           <div class="cover-copy"><p class="issue" id="issue">HAWEO　/　作品选辑</p><p class="hero__lead">影像与交互作品</p></div>
           <a href="#interactive" class="cover-to" aria-label="浏览作品"><span>浏览作品</span><svg class="down"><use href="#i-arrow"/></svg></a>
@@ -91,13 +135,13 @@
         <div class="head"><h2 id="film-heading">概念短片</h2><span lang="en">Films</span></div>
         <div class="projection">
           <ol id="reels" aria-label="短片目录"></ol>
-          <button type="button" class="monitor m-zoom" aria-haspopup="dialog" data-open="v27" aria-label="播放短片《逐沙》">
-            <img id="still" width="1280" height="720" loading="lazy" decoding="async" src="media/v27.webp" srcset="media/v27-m.webp 672w, media/v27.webp 1280w" sizes="(max-width:920px) 91vw, 53vw" data-source="client" data-subject="V27" alt="V27 扬起沙浪">
+          <button type="button" class="monitor m-zoom" aria-haspopup="dialog" data-open="es" aria-label="打开《电生》作品页">
+            <img id="still" width="1440" height="600" loading="lazy" decoding="async" src="diansheng/media/case.webp" srcset="diansheng/media/case-m.webp 672w, diansheng/media/case.webp 1440w, diansheng/media/case-l.webp 2016w" sizes="(max-width:680px) max(92vw, clamp(380px, 60svh, 135vw)), (max-width:920px) max(92vw, clamp(600px, 79.2svh, 120vw)), (max-width:1120px) 110vw, min(1610px, 87vw)" data-source="client" data-subject="ES" alt="电光照亮星纪元 ES">
             <span class="disc"><svg><use href="#i-play"/></svg></span>
           </button>
         </div>
         <div class="closing-row">
-          <p class="credit">短片为独立创作的 AI 概念影像。片中涉及的品牌与商标归各自权利人所有。</p>
+          <p class="credit">短片为独立 AI 概念影像。《电生》含密集闪光。片中涉及的品牌与商标归各自权利人所有。</p>
           <a href="../#contact" class="pitch btn">联系与合作 <svg class="up-right"><use href="#i-diagonal"/></svg></a>
         </div>
         <noscript><p>开启 JavaScript 后可查看片单、分镜和播放控件。</p></noscript>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="386" height="138" viewBox="0 0 386 138" fill="#f7f8f5" role="img" aria-label="电生">
+  <title>电生</title>
+  <g transform="translate(28 1) skewX(-13)">
+    <path fill-rule="evenodd" d="M9 21H151V80L139 94H9ZM18 28V87H135L142 79V28Z"/>
+    <path d="M12 53H147V60H12ZM74 0H84V111Q84 122 95 122H146L164 104L157 126L149 130H92Q74 130 74 113Z"/>
+    <path d="M210 6L221 4C217 24 209 45 192 60L183 60C197 43 205 24 210 6Z"/>
+    <path d="M204 29H344L337 37H201ZM199 72H329L322 80H192ZM276 0H286V126H276ZM178 122H357L349 131H170Z"/>
+  </g>
+</svg>

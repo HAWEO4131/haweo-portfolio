@@ -1,12 +1,16 @@
-import { ArrowDown, ArrowRight, ArrowUp, ArrowUpRight, Check, Copy, Mail, Menu, Pause, Play, Plus, X } from 'lucide-react';
+import { ArrowRight, ArrowUp, ArrowUpRight, Check, Copy, Mail, Menu, Play, Plus, X } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { archiveProjects, posterPath, projectFilters, selectedProjects, showreel, videoPath } from './portfolio.js';
+import { archiveProjects as originalArchive, projectFilters, selectedProjects, showreel } from './portfolio.js';
 import { AigcPortal, studioPath } from './AigcPortal.jsx';
+import { ESFeature, esProject } from './ESFeature.jsx';
 import { ProjectPreview, ProjectViewer, useMediaQuery } from './ProjectMedia.jsx';
 
 gsap.registerPlugin(ScrollTrigger);
+
+// A feature page has its own player. No video preview is fetched by the archive grid.
+const archiveProjects = [esProject, ...originalArchive];
 
 const navItems = [
   { label: '作品', href: '#works' },
@@ -25,6 +29,21 @@ const shotNotes = [
 function WorkCard({ project, featured, onOpen, paused, reduced, hoverPreview }) {
   const [hovered, setHovered] = useState(false);
   const [focusVisible, setFocusVisible] = useState(false);
+  if (project.page) return (
+    <article className="work-card es-project">
+      <a className="work-open" href={project.page} aria-label={'查看作品与分镜 · ' + project.displayTitle}>
+        <span className="work-media">
+          <span className="media-preview"><img loading="lazy" decoding="async" src={project.poster} alt="" /></span>
+          <span className="work-play" aria-hidden="true"><ArrowUpRight size={20} /></span>
+        </span>
+        <span className="work-caption">
+          <span className="work-name">{project.displayTitle}</span>
+          <span className="work-type">{project.type}</span>
+          <ArrowUpRight className="work-arrow" size={22} aria-hidden="true" />
+        </span>
+      </a>
+    </article>
+  );
   return (
     <article className={featured ? 'work-card work-card-featured' : 'work-card'}>
       <button className="work-open" type="button" onClick={() => onOpen(project)}
@@ -60,13 +79,18 @@ function App() {
   const [previewsPaused, setPreviewsPaused] = useState(false);
   const [copyStatus, setCopyStatus] = useState('');
   const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
-  const portraitPhone = useMediaQuery('(max-width: 760px) and (orientation: portrait)');
+  const [showingES, setShowingES] = useState(false);
   const hoverPreview = useMediaQuery('(hover: hover) and (pointer: fine)');
-  const heroFile = portraitPhone ? 'hero_mobile.mp4' : 'hero_showreel.mp4';
+  useEffect(() => {
+    const sync = (ev) => setShowingES(ev.detail);
+    document.addEventListener('es:open', sync);
+    window.HAWEO_ES_UI?.links();
+    return () => document.removeEventListener('es:open', sync);
+  }, []);
   const visibleProjects = showArchive
-    ? archiveProjects.filter((project) => activeFilter === 'all' || project.category === activeFilter)
+    ? archiveProjects.filter((project) => activeFilter === 'all' || project.category === activeFilter || (project.id === esProject.id && activeFilter === 'auto'))
     : selectedProjects;
-  const pauseMedia = previewsPaused || Boolean(activeProject);
+  const pauseMedia = previewsPaused || showingES || Boolean(activeProject);
 
   useEffect(() => {
     let mounted = true;
@@ -180,25 +204,9 @@ function App() {
       </header>
 
       <main id="top">
-        <section className="hero" aria-label="HAWEO 动态影像作品集">
-          <ProjectPreview key={heroFile} eager src={videoPath(heroFile)} poster={posterPath(heroFile)} title="HAWEO Showreel" paused={pauseMedia} reduced={reducedMotion} />
-          <div className="hero-shade" />
-          <div className="hero-inner page-width">
-            <div className="hero-title">
-              <h1>HAWEO</h1>
-              <p>三维影像、产品叙事与空间视觉。</p>
-            </div>
-            <button className="reel-button" type="button" onClick={() => setActiveProject(showreel)} aria-haspopup="dialog">
-              <span className="reel-icon"><Play size={22} fill="currentColor" /></span>
-              <span>播放作品集<span className="reel-label">Showreel / 00:12</span></span>
-            </button>
-            <div className="hero-bottom">
-              <span>独立三维设计师 <span className="meta-divider">/</span> 成都 · 远程协作</span>
-              <a href="#works">探索作品 <ArrowDown size={16} /></a>
-              {!reducedMotion && !navigator.connection?.saveData && <button className="icon-button preview-toggle" type="button" onClick={() => setPreviewsPaused((value) => !value)} aria-pressed={previewsPaused} aria-label={previewsPaused ? '继续动态预览' : '暂停动态预览'} title={previewsPaused ? '继续动态预览' : '暂停动态预览'}>{previewsPaused ? <Play size={17} /> : <Pause size={17} />}</button>}
-            </div>
-          </div>
-        </section>
+        <ESFeature onShowreel={() => setActiveProject(showreel)}
+          previewsPaused={previewsPaused} reducedMotion={reducedMotion}
+          onTogglePreviews={() => setPreviewsPaused(value => !value)} />
 
         <section id="works" className="works-section page-width">
           <span id="case-studies" className="anchor-alias" />
@@ -271,7 +279,7 @@ function App() {
           <footer><a className="footer-brand" href="#top">HAWEO</a><span>© {new Date().getFullYear()} HAWEO</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noreferrer">蜀ICP备2026036829号-1</a><a className="back-top" href="#top" aria-label="回到顶部" title="回到顶部"><ArrowUp size={20} /></a></footer>
         </section>
       </main>
-      {activeProject && <ProjectViewer project={activeProject} sequence={visibleProjects} onSelect={setActiveProject} onClose={() => setActiveProject(null)} />}
+      {activeProject && <ProjectViewer project={activeProject} sequence={visibleProjects.filter(project => !project.page)} onSelect={setActiveProject} onClose={() => setActiveProject(null)} />}
     </div>
   );
 }

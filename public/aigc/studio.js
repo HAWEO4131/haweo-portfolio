@@ -34,9 +34,11 @@
     return pad(Math.floor(n / 60)) + ':' + pad(n % 60);
   }
   const { features, films } = window.HAWEO_WORKS;
-  const byId = new Map(films.map(f => [f.id, f]));
+  const inlineFilms = films.filter(f => !f.page);
+  const byId = new Map(inlineFilms.map(f => [f.id, f]));
   const monitor = one('.monitor');
   const still = one('#still');
+  const wideCoverSize = still.sizes;
   const compact = matchMedia('(max-width:920px)');
   const hero = one('.hero');
   const player = one('#cinema');
@@ -87,12 +89,21 @@
     lastStill = f.id;
     all('#reels a').forEach(a => a.classList.toggle('hot', a.dataset.open === f.id));
     monitor.dataset.open = f.id;
+    monitor.toggleAttribute('data-has-page',!!f.page);
+    one('use',monitor)?.setAttribute('href', f.page ? '#i-diagonal' : '#i-play');
+    if(f.page)monitor.removeAttribute('aria-haspopup');else monitor.setAttribute('aria-haspopup','dialog');
     monitor.setAttribute('aria-label', '播放短片《' + f.title + '》');
     still.dataset.subject = f.id;
+    if(f.page)monitor.setAttribute('aria-label', '查看《' + f.title + '》作品页');
     const ticket = ++posterSwap;
+    // For the wider ES frame the height of this crop determines the number of source pixels.
+    const sizes = f.large ? wideCoverSize : '(max-width:920px) 91vw, 53vw';
+    const choices = f.compact ? f.compact + ' 672w, ' + f.poster +
+      (f.large ? ' 1440w, ' + f.large + ' 2016w' : ' 1280w') : '';
     const apply = () => {
       if (ticket !== posterSwap) return;
-      if (f.compact) still.srcset = f.compact+' 672w, '+f.poster+' 1280w';
+      if (still.sizes !== sizes) still.sizes = sizes;
+      if (f.compact) still.srcset = choices;
       else still.removeAttribute('srcset');
       still.src = f.poster;
       still.alt = f.alt;
@@ -100,6 +111,7 @@
     if (!still.complete || !still.naturalWidth || still.getAttribute('src') === f.poster) apply();
     else {
       const img = new Image();
+      if (choices) { img.sizes = sizes; img.srcset = choices; }
       img.src = f.poster;
       img.decode().then(apply, apply);
     }
@@ -109,10 +121,11 @@
     films.forEach((f, index) => {
       const li = make('li');
       const link = make('a','film-link');
-      link.href = f.src;
+      link.href = f.page ? f.page + (location.protocol==='file:'?'index.html':'') : f.src;
       link.dataset.open = f.id;
       link.setAttribute('aria-label', '播放短片《' + f.title + '》，' + f.subject + '，' + clock(f.seconds));
-      link.setAttribute('aria-haspopup','dialog');
+      if (f.page) link.setAttribute('aria-label', '查看《'+f.title+'》作品页，含密集闪光');
+      else link.setAttribute('aria-haspopup','dialog');
       const text = make('span','film-title');
       text.append(make('b','',f.title), make('small','', [f.subject,f.type].filter(Boolean).join('　/　')));
       const img = picture(f.thumb || f.poster, '', f.id + ' still');
@@ -121,7 +134,7 @@
       img.className = 'thumb';
       const time = make('time', '', clock(f.seconds));
       time.dateTime = 'PT' + f.seconds + 'S';
-      link.append(make('span','n',pad(index+1)), img, text, time, icon('play'));
+      link.append(make('span','n',pad(index+1)), img, text, time, icon(f.page ? 'diagonal' : 'play'));
       link.addEventListener('pointerenter', e => {
         if (e.pointerType === 'mouse' && !compact.matches) highlight(f);
       });
@@ -130,6 +143,10 @@
       playIndex.append(li);
     });
     highlight(films[0]);
+    monitor.addEventListener('click', () => {
+      const f=films.find(item=>item.id===monitor.dataset.open);
+      if(f?.page) location.assign(f.page + (location.protocol==='file:'?'index.html':''));
+    });
     one('#issue').textContent = 'HAWEO　/　' + pad(films.length + features.length) + ' 件作品';
     if (location.protocol === 'file:') {
       all('a[href^="../"]').forEach(a => {
@@ -364,8 +381,8 @@
       openFilm(f);
     });
     one('button.next').addEventListener('click', () => {
-      const i = films.indexOf(activeFilm);
-      openFilm(films[(i+1) % films.length]);
+      const i = inlineFilms.indexOf(activeFilm);
+      openFilm(inlineFilms[(i+1) % inlineFilms.length]);
     });
     one('button.close').addEventListener('click',closeFilm);
     one('button.copy').addEventListener('click',share);

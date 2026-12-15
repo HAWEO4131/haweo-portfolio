@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN" data-type="service" data-radius="sharp" data-buttons="tonal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="page-type" content="service">
+  <meta name="theme-color" content="#0b0e14">
+  <title>电生 · 星途星纪元 ES 概念短片 | HAWEO AIGC</title>
+  <meta name="description" content="电光越过马背，沿着轮轴钻进座舱。观看 HAWEO 的独立 AI 概念短片《电生》，拖动第 27 镜的 79 帧，看星纪元 ES 在雨中显形。">
+  <meta property="og:title" content="电生 · 星途星纪元 ES | HAWEO">
+  <meta property="og:description" content="一束电光怎样勾出整台车？看完整短片，也可以逐帧看第 27 镜。片中有密集闪光。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://www.haweo.cn/aigc/diansheng/share.jpg">
+  <meta property="og:url" content="https://www.haweo.cn/aigc/diansheng/">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://www.haweo.cn/aigc/diansheng/">
+  <link rel="icon" type="image/svg+xml" href="../../haweo-mark.svg">
+  <link rel="preload" href="../../assets/fonts/Manrope-Portfolio.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="media/han-es.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../studio.css">
+  <link rel="stylesheet" href="type.css">
+  <link rel="stylesheet" href="film.css">
+  <script defer src="publish.js"></script>
+  <script defer src="film.js"></script>
+</head>
+<body class="es-permalink">
+  <header class="nav">
+    <a class="skip-link" href="#notes">跳到镜头笔记</a>
+    <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol viewBox="0 0 24 24" id="i-diagonal"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol viewBox="0 0 24 24" id="i-arrow"><path d="M3 12h17m-8-8 8 8-8 8"/></symbol>
+    <symbol viewBox="0 0 24 24" id="i-play"><path fill="currentColor" stroke="none" d="M6 3 21 12 6 21Z"/></symbol>
+    <symbol viewBox="0 0 24 24" id="i-copy"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></symbol>
+    <symbol viewBox="0 0 24 24" id="i-close"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol viewBox="0 0 24 24" id="i-reset"><path d="M5 5v6h6M5 11a8 8 0 1 1 1.8 7"/></symbol>
+  </svg>
+    <div class="wrap nav__bar">
+      <a class="logo" href="../../" aria-label="HAWEO 首页">HAWEO</a>
+      <nav aria-label="作品导航">
+        <a class="nav-link" href="../">AIGC 专区</a>
+        <a class="nav-link" href="#notes">镜头笔记</a>
+      </nav>
+      <a class="return" href="../../#contact">联系与合作 <svg class="up-right" aria-hidden="true"><use href="#i-diagonal"/></svg></a>
+    </div>
+  </header>
+  <main class="es-story" id="top">
+    <section class="es-case" id="film-es" aria-labelledby="es-name">
+      <div class="wrap es-board">
+        <div class="es-plate">
+          <picture>
+            <img class="es-photo" src="media/light-1728.webp" srcset="media/light-960.webp 960w, media/light-1728.webp 1728w, media/light-2592.webp 2592w" sizes="(max-width:680px) 112vw, 100vw" width="2592" height="1080" alt="闪电在岩谷落下，电弧沿轮廓勾出星纪元 ES" fetchpriority="high" data-source="client" data-subject="星纪元 ES">
+          </picture>
+          <video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+          <button type="button" class="es-reset" hidden>回到封面 <svg aria-hidden="true"><use href="#i-reset"/></svg></button>
+        </div>
+        <div class="hero-text es-marquee">
+          <div class="es-heading">
+            <h1 id="es-name">
+              <img src="film-title.svg" alt="电生" width="386" height="138">
+              <span class="es-sub"><b>星途星纪元 ES</b><span>AIGC　/　独立概念短片</span></span>
+            </h1>
+          </div>
+          <div class="es-run">
+            <div class="es-options">
+              <button type="button" class="es-primary btn btn--primary" data-es-play="film" aria-haspopup="dialog" aria-describedby="es-flash">
+                <svg aria-hidden="true"><use href="#i-play"/></svg><span data-film-label>播放正片</span><time datetime="PT61.667S">01:02</time>
+              </button>
+              <button type="button" class="es-secondary" data-es-play="teaser" aria-haspopup="dialog" aria-describedby="es-flash">12 秒预告</button>
+            </div>
+            <p class="es-warning" id="es-flash">片中含密集闪光</p>
+          </div>
+        </div>
+        <div class="es-dock">
+          <div class="es-track">
+            <div class="es-take"><b>第 27 镜　显形</b><label class="es-status" for="es-scrub">拖动查看显形过程</label></div>
+            <div class="es-timeline">
+              <div class="es-sprocket" aria-hidden="true"><i></i></div>
+              <input id="es-scrub" class="es-range" type="range" min="0" max="78" value="28" step="1" aria-label="拖动分镜，查看车身显形的 79 帧" aria-describedby="es-flash">
+            </div>
+            <div class="es-time"><output for="es-scrub" aria-live="off">00:42:12</output><span>24 FPS</span></div>
+          </div>
+          <div class="es-cut"><a href="#notes">镜头笔记 <svg aria-hidden="true" class="down"><use href="#i-arrow"/></svg></a><a href="../#films">更多短片 <svg class="up-right" aria-hidden="true"><use href="#i-diagonal"/></svg></a></div>
+        </div>
+        <noscript><a class="es-fallback" href="media/teaser.mp4">观看 12 秒预告，含密集闪光</a></noscript>
+      </div>
+    </section>
+    <section class="es-notes" id="notes" aria-labelledby="notes-title">
+      <div class="wrap">
+        <div class="es-preface">
+          <div><h2 id="notes-title">镜头笔记</h2><span>32 镜　/　24 fps　/　2.40 ∶ 1</span></div>
+          <p>第 42 秒，整辆车第一次出现。前面的闪电照亮马背，钻进轮轴和座舱。车灯一亮，镜头就贴上了路面。</p>
+        </div>
+        <div class="es-shots">
+          <article class="es-note">
+            <button data-es-play="film" data-at="633" aria-label="从第 18 镜座舱开始播放，含密集闪光" aria-haspopup="dialog" type="button">
+              <img loading="lazy" width="1152" height="480" src="media/cabin.webp" data-source="client" data-subject="座舱" alt="电流沿着中央通道照亮方向盘和悬浮屏">
+              <span data-site-only aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+            </button>
+            <div><h3><span>18</span>座舱</h3><time datetime="PT26.375S">00:26:09</time></div>
+            <p>电流从座椅后方沿着中央通道向前跑。到这一镜的最后一帧，才能同时看清方向盘和中控屏。</p>
+          </article>
+          <article class="es-note">
+            <button data-es-play="film" data-at="821" aria-label="从第 24 镜穿群开始播放，含密集闪光" aria-haspopup="dialog" type="button">
+              <img loading="lazy" width="1152" height="480" src="media/herd.webp" data-source="client" data-subject="穿群" alt="马群在岩谷中分开，闪电从中间穿过">
+              <span data-site-only aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+            </button>
+            <div><h3><span>24</span>穿群</h3><time datetime="PT34.208S">00:34:05</time></div>
+            <p>镜头从两匹黑马之间穿过去。马蹄扬起的水雾被背后的闪电照亮。</p>
+          </article>
+          <article class="es-note">
+            <button data-es-play="film" data-at="922" aria-label="从第 26 镜光刃开始播放，含密集闪光" aria-haspopup="dialog" type="button">
+              <img loading="lazy" width="1152" height="480" src="media/lamp.webp" data-source="client" data-subject="光刃" alt="头灯内部，细小电流聚成一道白光">
+              <span data-site-only aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+            </button>
+            <div><h3><span>26</span>光刃</h3><time datetime="PT38.417S">00:38:10</time></div>
+            <p>这一镜贴得很近。等画面里只剩下一道白光，再切到车身全景。</p>
+          </article>
+          <article class="es-note">
+            <button data-es-play="film" data-at="1301" aria-label="从第 31 镜远驰开始播放，含密集闪光" aria-haspopup="dialog" type="button">
+              <img loading="lazy" width="1152" height="480" src="media/tail.webp" data-source="client" data-subject="远驰" alt="暮色中，红色尾灯穿过水雾">
+              <span data-site-only aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+            </button>
+            <div><h3><span>31</span>远驰</h3><time datetime="PT54.208S">00:54:05</time></div>
+            <p>车从镜头前掠过。前面是蓝紫色的闪电，这里只剩一道红色尾灯。</p>
+          </article>
+        </div>
+        <div class="es-about">
+          <p>HAWEO 独立 AI 概念短片，使用生成影像、分层合成与合成音效。非品牌官方广告。车辆外观、座舱和电驱结构均为艺术演绎。</p>
+          <div><a data-es-bili hidden target="_blank" rel="noopener">在 B 站观看 <svg class="up-right" aria-hidden="true"><use href="#i-diagonal"/></svg></a><a href="../../#contact">联系与合作 <svg class="up-right" aria-hidden="true"><use href="#i-diagonal"/></svg></a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="closing">
+    <div class="wrap">
+      <a class="home-link" href="../#films">AIGC <span>更多短片 <svg class="up-right" aria-hidden="true"><use href="#i-diagonal"/></svg></span></a>
+      <div class="foot"><span>© HAWEO</span><a href="#top">回到顶部 <svg class="up" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -15,7 +15,7 @@ export default defineConfig({
           const { pathname, search } = new URL(req.url || '/', 'http://localhost');
           const base = server.config.base;
           if (!pathname.startsWith(base)) return next();
-          const entry = /^(pricing|longxiaogou|aigc(?:\/yunnan)?)(\/(?:index\.html)?)?$/.exec(pathname.slice(base.length));
+          const entry = /^(pricing|longxiaogou|aigc(?:\/(?:yunnan|diansheng))?)(\/(?:index\.html)?)?$/.exec(pathname.slice(base.length));
           if (!entry) return next();
           if (!entry[2]) {
             res.writeHead(308, { Location: pathname + '/' + search });

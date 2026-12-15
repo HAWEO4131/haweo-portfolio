@@ -16,6 +16,20 @@ window.HAWEO_WORKS = {
   ],
   "films": [
     {
+      "id": "es",
+      "title": "电生",
+      "subject": "星途星纪元 ES",
+      "type": "汽车",
+      "description": "电光掠过马群，穿过座舱，绕着四只车轮勾出车身。片中含密集闪光。",
+      "poster": "diansheng/media/case.webp",
+      "compact": "diansheng/media/case-m.webp",
+      "large": "diansheng/media/case-l.webp",
+      "thumb": "diansheng/media/thumb.webp",
+      "alt": "闪电在雨中勾出星纪元 ES 的轮廓",
+      "page": "diansheng/",
+      "seconds": 61.667
+    },
+    {
       "id": "v27",
       "title": "逐沙",
       "subject": "V27",
